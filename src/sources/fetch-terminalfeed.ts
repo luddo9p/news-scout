@@ -29,11 +29,12 @@ function repoToContentItem(repo: GitHubRepo): ContentItem | null {
   };
 }
 
-export async function fetchTerminalFeed(): Promise<SourceResult> {
+export async function fetchTerminalFeed(qualifiers = "stars:>10"): Promise<SourceResult> {
   try {
     const { date } = getSinceTimestamp();
     // Repos created in the last 24h with 10+ stars, sorted by stars
-    const query = `created:>${date} stars:>10`;
+    // Other agents pass their own qualifiers; the 24h window and the star sort stay shared.
+    const query = `created:>${date} ${qualifiers}`.trim();
     const url = `${GITHUB_API}?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=${PER_PAGE}`;
 
     const controller = new AbortController();

@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Agent Scout is a multi-agent veille platform. Each agent fetches content from sources, synthesizes it via Ollama Cloud (DeepSeek V4.1 Flash), and sends HTML email digests via Resend. All user-facing text is in French.
 
 **Two agent pipelines:**
-- **Standard pipeline** (`runAgent`) — Fetch sources → synthesize → render HTML → send email. Used by: tech-ai, luxe-digital.
+- **Standard pipeline** (`runAgent`) — Fetch sources → synthesize → render HTML → send email. Used by: tech-ai, luxe-digital, skills-radar.
 - **Bourse pipeline** (`runBourseScout`) — Scrape portfolio → diff against previous state → send change email if different. Used by: bourse-scout, higgons-scout, maugey-scout, dunand-scout.
 
 ## Commands
@@ -74,6 +74,7 @@ src/
 |---|---|---|---|
 | **tech-ai** | `src/agents/tech-ai.ts` | Bluesky, HN, Mastodon, DevTo, RSS, TerminalFeed (GitHub), Lobste.rs | À lire absolument, Nouveaux Outils, Tendances |
 | **luxe-digital** | `src/agents/luxe-digital.ts` | RSS (Luxury Daily, Luxury Roundtable, WWD, Vogue, Hypebeast, Highsnobiety, Retail Dive, Hodinkee, Road to VR), Bluesky, plus a web-search enrichment that resolves the brand site behind each operation | Expériences à visiter, Activations Digitales, Innovations Luxe, Tendances |
+| **skills-radar** | `src/agents/skills-radar.ts` | GitHub Search (repos `skills agent` créés sous 24 h, triés par étoiles, sans plancher de stars) | Skills les plus étoilés |
 | **bourse-scout** (×4) | `src/agents/bourse-scout.ts` | WordPress API (bourse-portefeuille-conseil.fr) | Portfolio change tracking |
 
 ### Source modules
@@ -90,7 +91,7 @@ src/
 | `fetch-mastodon.ts` | Mastodon `/api/v2/search` | None | Searches hashtags on mastodon.social |
 | `fetch-devto.ts` | Dev.to `/api/articles` | None | Searches by tags, 24h date filter |
 | `fetch-lobsters.ts` | Lobste.rs `/hottest.json` | None | No date filter (already curated), 24h client-side filter |
-| `fetch-terminalfeed.ts` | GitHub `/search/repositories` | None | Trending repos via GitHub API, 24h date filter |
+| `fetch-terminalfeed.ts` | GitHub `/search/repositories` | None | Trending repos via GitHub API, 24h date filter. Optional `qualifiers` argument replaces the default `stars:>10` floor; skills-radar passes `skills agent in:name,description` because a 10-star floor returned only 1 repo per day |
 
 Most source modules use `getSinceTimestamp()` from `src/shared/date-filter.ts` for 24h filtering. `fetch-rss.ts` takes a per-agent window, set to 24 h for both agents because each now runs once a day; widen it only if a cadence becomes weekly, otherwise the same news repeats in consecutive digests. `fetch-reddit.ts` uses the Reddit `t=` parameter but is currently unwired.
 
@@ -132,6 +133,7 @@ Optional: `API_KEY` (VPS auth), `RESEND_FROM` (default: `onboarding@resend.dev`)
 - Every failed run sends an alert email (`src/shared/alert.ts`, called from `src/index.ts`), including an unknown agent name: a silent failure used to leave nothing but an unread log file
 - Cron (VPS crontab, Paris time — these are the real entries, not the ones this doc used to claim):
   - `35 8 * * *` tech-ai (1×/jour)
+  - `20 9 * * *` skills-radar (1×/jour — ligne à installer sur le VPS, pas encore active)
   - `30 14 * * *` luxe-digital (1×/jour)
   - `0 18 * * *` bourse-scout (1×/jour)
   - `5 18 * * *` higgons-scout (1×/jour)

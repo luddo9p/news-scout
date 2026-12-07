@@ -1,5 +1,6 @@
 import { TECH_AI_CONFIG } from "./agents/tech-ai.js";
 import { LUXE_DIGITAL_CONFIG } from "./agents/luxe-digital.js";
+import { SKILLS_RADAR_CONFIG } from "./agents/skills-radar.js";
 import { SCHANG_CONFIG, HIGGONS_CONFIG, MAUGEY_CONFIG, DUNAND_CONFIG } from "./agents/bourse-scout.js";
 import { runAgent } from "./shared/run-agent.js";
 import { runBourseScout } from "./bourse/run-bourse.js";
@@ -9,6 +10,7 @@ import { sendFailureAlert } from "./shared/alert.js";
 const STANDARD_AGENTS: Record<string, typeof TECH_AI_CONFIG> = {
   "tech-ai": TECH_AI_CONFIG,
   "luxe-digital": LUXE_DIGITAL_CONFIG,
+  "skills-radar": SKILLS_RADAR_CONFIG,
 };
 
 const BOURSE_AGENTS: Record<string, typeof SCHANG_CONFIG> = {
