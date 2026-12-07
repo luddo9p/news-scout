@@ -133,7 +133,7 @@ Optional: `API_KEY` (VPS auth), `RESEND_FROM` (default: `onboarding@resend.dev`)
 - Every failed run sends an alert email (`src/shared/alert.ts`, called from `src/index.ts`), including an unknown agent name: a silent failure used to leave nothing but an unread log file
 - Cron (VPS crontab, Paris time — these are the real entries, not the ones this doc used to claim):
   - `35 8 * * *` tech-ai (1×/jour)
-  - `20 9 * * *` skills-radar (1×/jour — ligne à installer sur le VPS, pas encore active)
+  - `20 9 * * *` skills-radar (1×/jour — installée de façon idempotente par le workflow de déploiement)
   - `30 14 * * *` luxe-digital (1×/jour)
   - `0 18 * * *` bourse-scout (1×/jour)
   - `5 18 * * *` higgons-scout (1×/jour)
