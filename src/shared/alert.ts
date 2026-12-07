@@ -1,12 +1,5 @@
 import { sendEmail } from "./send-email.js";
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+import { escapeHtml } from "./render.js";
 
 /**
  * Warns by email that a run failed.

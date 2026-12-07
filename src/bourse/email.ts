@@ -1,12 +1,5 @@
 import type { AssetChange, PortfolioTable } from "./types.js";
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+import { escapeHtml } from "../shared/render.js";
 
 const COLORS = {
   purchase: "#34C759",

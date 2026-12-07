@@ -5,7 +5,7 @@ import type {
   Section,
 } from "./synthesis-schema.js";
 
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
