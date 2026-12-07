@@ -77,6 +77,7 @@ jobs:
           [ "$(id -u)" -eq 0 ] || CRON=(sudo -n crontab -u root)
           echo "cron install as: ${CRON[*]} (running as $(id -un))"
           { "${CRON[@]}" -l 2>/dev/null | grep -vF 'cron-run.sh --agent skills-radar' || true; echo '20 9 * * * /opt/agent-scout/cron-run.sh --agent skills-radar'; } | "${CRON[@]}" -
+          "${CRON[@]}" -l
           "${CRON[@]}" -l | grep -F 'skills-radar'
 
           echo "=== Post-deploy run: one real digest per pipeline ==="
