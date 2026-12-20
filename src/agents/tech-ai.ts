@@ -16,7 +16,9 @@ const BLUESKY_HASHTAGS = [
   "#codex",
   "#IA",
 ];
-const HN_QUERIES = ["AI", "LLM"];
+const TECH_AI_MAX_AGE_HOURS = 16;
+const HN_QUERIES = ["AI", "LLM", "Claude", "agent", "MCP"];
+const LOBSTERS_TAGS = ["ai", "ml", "llm", "vibecoding"];
 // Kept although the Reddit source is currently unwired: see the note in `sources`.
 const REDDIT_SUBREDDITS = [
   "MachineLearning",
@@ -28,10 +30,7 @@ const REDDIT_SUBREDDITS = [
 const REDDIT_KEYWORDS = ["AI", "LLM", "vibe coding", "Claude"];
 const MASTODON_HASHTAGS = ["#AI", "#LLM", "#vibecoding", "#claude"];
 const DEVTO_TAGS = ["ai", "llm"];
-const RSS_AI_FEEDS: RssFeedConfig[] = [
-  { url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", label: "The Verge AI" },
-  { url: "https://feeds.arstechnica.com/arstechnica/technology-lab", label: "Ars Technica" },
-  { url: "https://techcrunch.com/category/artificial-intelligence/feed/", label: "TechCrunch AI" },
+const RSS_LABS_FEEDS: RssFeedConfig[] = [
   { url: "https://openai.com/news/rss.xml", label: "OpenAI News" },
   { url: "https://blog.google/technology/ai/rss/", label: "Google AI" },
   { url: "https://deepmind.google/blog/rss.xml", label: "Google DeepMind" },
@@ -39,6 +38,11 @@ const RSS_AI_FEEDS: RssFeedConfig[] = [
   { url: "https://simonwillison.net/atom/everything/", label: "Simon Willison" },
   { url: "https://www.latent.space/feed", label: "Latent Space" },
   { url: "https://importai.substack.com/feed", label: "Import AI" },
+];
+const RSS_AI_FEEDS: RssFeedConfig[] = [
+  { url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", label: "The Verge AI" },
+  { url: "https://feeds.arstechnica.com/arstechnica/technology-lab", label: "Ars Technica" },
+  { url: "https://techcrunch.com/category/artificial-intelligence/feed/", label: "TechCrunch AI" },
   { url: "https://www.wired.com/feed/tag/ai/latest/rss", label: "Wired AI" },
 ];
 
@@ -93,18 +97,27 @@ export const TECH_AI_CONFIG: AgentConfig = {
         BLUESKY_HASHTAGS,
         process.env.BLUESKY_HANDLE,
         process.env.BLUESKY_APP_PASSWORD,
+        TECH_AI_MAX_AGE_HOURS,
       ),
-    () => fetchHackerNews(HN_QUERIES),
+    () =>
+      fetchHackerNews(HN_QUERIES, {
+        minPoints: 20,
+        maxAgeHours: TECH_AI_MAX_AGE_HOURS,
+      }),
     // Reddit is unwired: oauth.reddit.com answers 403 (an HTML challenge page, not a
     // 401) to a datacenter IP even with a valid OAuth token, so it returned 0 item in
     // every measured run. The module and its tests are kept in
     // `src/sources/fetch-reddit.ts`; re-add
     // `() => fetchReddit(REDDIT_SUBREDDITS, REDDIT_KEYWORDS),` here to switch it back on.
-    () => fetchMastodon(MASTODON_HASHTAGS),
-    () => fetchDevTo(DEVTO_TAGS),
-    () => fetchRss(RSS_AI_FEEDS),
-    () => fetchTerminalFeed(),
-    () => fetchLobsters(),
+    () => fetchMastodon(MASTODON_HASHTAGS, TECH_AI_MAX_AGE_HOURS),
+    () => fetchDevTo(DEVTO_TAGS, TECH_AI_MAX_AGE_HOURS),
+    () => fetchRss(RSS_LABS_FEEDS, TECH_AI_MAX_AGE_HOURS),
+    () => fetchRss(RSS_AI_FEEDS, TECH_AI_MAX_AGE_HOURS),
+    () =>
+      fetchTerminalFeed("ai OR llm OR agent stars:>10", {
+        sourceLabel: "GitHub AI Trending",
+      }),
+    () => fetchLobsters(LOBSTERS_TAGS, TECH_AI_MAX_AGE_HOURS),
   ],
   systemPrompt: SYSTEM_PROMPT,
   emailBranding: {

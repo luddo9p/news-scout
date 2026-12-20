@@ -34,9 +34,12 @@ function articleToContentItem(article: DevToArticle): ContentItem | null {
   };
 }
 
-export async function fetchDevTo(tags: string[]): Promise<SourceResult> {
+export async function fetchDevTo(
+  tags: string[],
+  maxAgeHours = 24,
+): Promise<SourceResult> {
   try {
-    const { iso } = getSinceTimestamp();
+    const { iso } = getSinceTimestamp(maxAgeHours / 24);
     const tag = tags[0];
     if (!tag) return { source: "Dev.to", items: [] };
     const url = `${DEVTO_API}/articles?per_page=${PER_PAGE}&tag=${encodeURIComponent(tag)}`;

@@ -28,10 +28,12 @@ Section type "standard" — items : { title, url, context, author?, source, scor
 - tags? : langage ou framework (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
-Une seule section obligatoire :
-1. "Skills les plus étoilés" (type: "standard") — Les 5 à 10 dépôts les plus étoilés du jour, du plus au moins populaire.
+Deux sections obligatoires :
+1. "Nouveautés (24 h)" (type: "standard") : environ 5 dépôts issus de [GitHub Nouveautés (24 h)], classés du plus au moins étoilé.
+2. "Populaires / Tendances" (type: "standard") : environ 5 dépôts actifs cette semaine issus de [GitHub Populaires (7 j)], classés du plus au moins étoilé.
 
-Si aucun dépôt n'est pertinent, mets items: [].`;
+Si un dépôt apparaît dans les deux sources, place-le uniquement dans "Nouveautés (24 h)".
+Si aucun dépôt n'est pertinent dans une section, mets items: [].`;
 
 // ponytail: run-agent sends nothing when a source returns 0 items, so a quiet day on
 // GitHub means no email; the date-only `created:>` window spans 24–48 h, so two
@@ -41,11 +43,22 @@ export const SKILLS_RADAR_CONFIG: AgentConfig = {
   name: "skills-radar",
   // No `stars:>10` floor: measured 1 matching repo on 2026-12-07 versus 602 without it.
   // Sorting by stars still puts the most starred recent repos first.
-  sources: [() => fetchTerminalFeed("skills agent in:name,description")],
+  sources: [
+    () =>
+      fetchTerminalFeed("skills agent in:name,description", {
+        sourceLabel: "GitHub Nouveautés (24 h)",
+      }),
+    () =>
+      fetchTerminalFeed("skills agent in:name,description stars:>50", {
+        dateField: "pushed",
+        days: 7,
+        sourceLabel: "GitHub Populaires (7 j)",
+      }),
+  ],
   systemPrompt: SYSTEM_PROMPT,
   emailBranding: {
     title: "Skills Radar",
     subjectPrefix: "Skills Radar",
-    footerSources: "GitHub · dépôts skills pour agents IA (24 h)",
+    footerSources: "GitHub · nouveautés (24 h) et populaires actifs (7 j)",
   },
 };

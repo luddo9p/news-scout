@@ -35,16 +35,21 @@ function hitToContentItem(hit: HNHit): ContentItem | null {
 
 export async function fetchHackerNews(
   queries: string[],
+  options?: { minPoints?: number; maxAgeHours?: number },
 ): Promise<SourceResult> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
     const allItems: ContentItem[] = [];
-    const { unix } = getSinceTimestamp();
+    const { unix } = getSinceTimestamp((options?.maxAgeHours ?? 24) / 24);
+    const filters = [`created_at_i>${unix}`];
+    if (options?.minPoints) {
+      filters.push(`points>${options.minPoints}`);
+    }
 
     for (const query of queries) {
-      const url = `${HN_API}?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=${HITS_PER_PAGE}&numericFilters=created_at_i>${unix}`;
+      const url = `${HN_API}?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=${HITS_PER_PAGE}&numericFilters=${filters.join(",")}`;
       const response = await fetch(url, { signal: controller.signal });
 
       if (!response.ok) {

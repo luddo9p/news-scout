@@ -30,7 +30,10 @@ function storyToContentItem(story: LobstersStory): ContentItem | null {
   };
 }
 
-export async function fetchLobsters(): Promise<SourceResult> {
+export async function fetchLobsters(
+  tags?: string[],
+  maxAgeHours = 24,
+): Promise<SourceResult> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -55,7 +58,11 @@ export async function fetchLobsters(): Promise<SourceResult> {
 
     const data: LobstersStory[] = await response.json();
 
-    const { iso } = getSinceTimestamp();
+    const { iso } = getSinceTimestamp(maxAgeHours / 24);
+    const allowedTags =
+      tags && tags.length > 0
+        ? new Set(tags.map((t) => t.toLowerCase()))
+        : null;
     const seen = new Set<string>();
     const items: ContentItem[] = data
       .map(storyToContentItem)
@@ -63,6 +70,12 @@ export async function fetchLobsters(): Promise<SourceResult> {
       .filter((item) => {
         if (seen.has(item.url)) return false;
         seen.add(item.url);
+        if (
+          allowedTags &&
+          !(item.tags ?? []).some((t) => allowedTags.has(t.toLowerCase()))
+        ) {
+          return false;
+        }
         if (!item.date) return true;
         return new Date(item.date) >= new Date(iso);
       });

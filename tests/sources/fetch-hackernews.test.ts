@@ -87,4 +87,15 @@ describe("fetchHackerNews", () => {
     expect(result.items).toHaveLength(0);
     expect(result.error).toContain("Timeout");
   });
+
+  it("should add minPoints filter to numericFilters when provided", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify({ hits: [] }), { status: 200 }));
+
+    await fetchHackerNews(["AI"], { minPoints: 20 });
+
+    const calledUrl = fetchSpy.mock.calls[0][0] as string;
+    expect(calledUrl).toContain("numericFilters=created_at_i>1712966400,points>20");
+  });
 });

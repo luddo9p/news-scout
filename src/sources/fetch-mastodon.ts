@@ -50,9 +50,10 @@ function statusToContentItem(status: MastodonStatus): ContentItem | null {
 
 export async function fetchMastodon(
   hashtags: string[],
+  maxAgeHours = 24,
 ): Promise<SourceResult> {
   try {
-    const { iso } = getSinceTimestamp();
+    const { iso } = getSinceTimestamp(maxAgeHours / 24);
     const query = hashtags.map((t) => t.replace(/^#/, "")).join(" OR ");
     const url = `${MASTODON_INSTANCE}/api/v2/search?q=${encodeURIComponent(query)}&type=statuses&limit=${MAX_RESULTS}`;
 

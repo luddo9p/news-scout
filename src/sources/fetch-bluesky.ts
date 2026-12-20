@@ -120,6 +120,7 @@ export async function fetchBluesky(
   hashtags: string[],
   handle?: string,
   appPassword?: string,
+  maxAgeHours = 24,
 ): Promise<SourceResult> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -135,7 +136,7 @@ export async function fetchBluesky(
     // Search each hashtag separately and merge results
     const allPosts: BlueskyPost[] = [];
     const seenUris = new Set<string>();
-    const { iso } = getSinceTimestamp();
+    const { iso } = getSinceTimestamp(maxAgeHours / 24);
 
     for (const tag of hashtags) {
       const url = `${BSKY_PDS}/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(tag)}&limit=${SEARCH_LIMIT}&sort=top&since=${encodeURIComponent(iso)}`;

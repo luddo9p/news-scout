@@ -6,7 +6,7 @@ const DEFAULT_MODEL = "deepseek-v4.1-flash:cloud";
 const TIMEOUT_MS = 300000;
 const MAX_TOTAL_ITEMS = 15;
 const REDUCED_TOTAL_ITEMS = 10;
-const MAX_SUMMARY_LENGTH = 80;
+const MAX_SUMMARY_LENGTH = 250;
 
 export function extractJson(raw: string): string {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);

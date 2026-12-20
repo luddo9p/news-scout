@@ -15,26 +15,39 @@ interface GitHubRepo {
   created_at?: string;
 }
 
-function repoToContentItem(repo: GitHubRepo): ContentItem | null {
+function repoToContentItem(
+  repo: GitHubRepo,
+  sourceLabel = "GitHub Trending",
+): ContentItem | null {
   if (!repo.full_name || !repo.html_url) return null;
 
   return {
     title: repo.full_name,
     url: repo.html_url,
     context: repo.description || repo.full_name,
-    source: "GitHub Trending",
+    source: sourceLabel,
     score: repo.stargazers_count,
     tags: repo.language ? [repo.language] : undefined,
     date: repo.created_at,
   };
 }
 
-export async function fetchTerminalFeed(qualifiers = "stars:>10"): Promise<SourceResult> {
+export async function fetchTerminalFeed(
+  qualifiers = "stars:>10",
+  options?: {
+    dateField?: "created" | "pushed";
+    days?: number;
+    sourceLabel?: string;
+  },
+): Promise<SourceResult> {
+  const dateField = options?.dateField ?? "created";
+  const days = options?.days ?? 1;
+  const sourceLabel = options?.sourceLabel ?? "GitHub Trending";
   try {
-    const { date } = getSinceTimestamp();
+    const { date } = getSinceTimestamp(days);
     // Repos created in the last 24h with 10+ stars, sorted by stars
     // Other agents pass their own qualifiers; the 24h window and the star sort stay shared.
-    const query = `created:>${date} ${qualifiers}`.trim();
+    const query = `${dateField}:>${date} ${qualifiers}`.trim();
     const url = `${GITHUB_API}?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=${PER_PAGE}`;
 
     const controller = new AbortController();
@@ -58,7 +71,7 @@ export async function fetchTerminalFeed(qualifiers = "stars:>10"): Promise<Sourc
 
     if (!response.ok) {
       return {
-        source: "GitHub Trending",
+        source: sourceLabel,
         items: [],
         error: `GitHub API returned ${response.status}`,
       };
@@ -68,13 +81,13 @@ export async function fetchTerminalFeed(qualifiers = "stars:>10"): Promise<Sourc
     const repos: GitHubRepo[] = data.items || [];
 
     const items: ContentItem[] = repos
-      .map(repoToContentItem)
+      .map((repo) => repoToContentItem(repo, sourceLabel))
       .filter((item): item is ContentItem => item !== null && item.url !== "");
 
-    return { source: "GitHub Trending", items };
+    return { source: sourceLabel, items };
   } catch (err) {
     return {
-      source: "GitHub Trending",
+      source: sourceLabel,
       items: [],
       error: err instanceof Error ? err.message : String(err),
     };

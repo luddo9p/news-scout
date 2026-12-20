@@ -98,7 +98,7 @@ describe("buildPrompt", () => {
     const items = Array.from({ length: 30 }, (_, i) => ({
       title: `Item ${i}`,
       url: `https://example.com/${i}`,
-      context: "x".repeat(200),
+      context: "x".repeat(300),
       source: "Test",
     }));
     const sources: SourceResult[] = [{ source: "Test", items }];

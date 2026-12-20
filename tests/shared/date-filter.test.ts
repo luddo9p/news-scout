@@ -42,4 +42,13 @@ describe("getSinceTimestamp", () => {
     expect(Math.abs(fromIso - fromUnix)).toBeLessThan(1);
     expect(iso).toContain(date);
   });
+
+  it("should support a custom day window", () => {
+    const { unix } = getSinceTimestamp(7);
+    const now = Math.floor(Date.now() / 1000);
+    const expected = now - 7 * 86400;
+
+    expect(unix).toBeGreaterThanOrEqual(expected - 5);
+    expect(unix).toBeLessThanOrEqual(expected + 5);
+  });
 });
