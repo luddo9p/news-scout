@@ -262,4 +262,38 @@ describe("runAgent", () => {
       "Degraded Source: feed B (https://b.com/rss): HTTP 500",
     );
   });
+
+  it("should succeed without sending email when allowEmpty is true and 0 items are fetched", async () => {
+    const emptyAllowedConfig: AgentConfig = {
+      ...MOCK_CONFIG,
+      allowEmpty: true,
+      sources: [
+        async () => ({ source: "Empty", items: [] }) as SourceResult,
+      ],
+    };
+
+    const result = await runAgent(emptyAllowedConfig);
+
+    expect(result.success).toBe(true);
+    expect(result.emailSent).toBe(false);
+  });
+
+  it("should succeed without sending email when allowEmpty is true and synthesis returns empty sections", async () => {
+    const emptySynthConfig: AgentConfig = {
+      ...MOCK_CONFIG,
+      allowEmpty: true,
+    };
+    const emptySectionsJson = JSON.stringify({
+      sections: [{ title: "Alertes critiques", type: "standard", items: [] }],
+    });
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify({ content: emptySectionsJson }), { status: 200 }),
+    );
+
+    const result = await runAgent(emptySynthConfig);
+
+    expect(result.success).toBe(true);
+    expect(result.emailSent).toBe(false);
+  });
 });

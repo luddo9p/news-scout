@@ -72,13 +72,20 @@ jobs:
             exit 1
           fi
 
-          echo "=== Ensuring skills-radar cron (idempotent) ==="
+          echo "=== Ensuring agent crons (idempotent) ==="
           CRON=(crontab)
           [ "$(id -u)" -eq 0 ] || CRON=(sudo -n crontab -u root)
           echo "cron install as: ${CRON[*]} (running as $(id -un))"
-          { "${CRON[@]}" -l 2>/dev/null | grep -vF 'cron-run.sh --agent skills-radar' || true; echo '20 9 * * * /opt/agent-scout/cron-run.sh --agent skills-radar'; } | "${CRON[@]}" -
+          {
+            "${CRON[@]}" -l 2>/dev/null | grep -vE 'cron-run\.sh --agent (skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe)' || true
+            echo '20 9 * * * /opt/agent-scout/cron-run.sh --agent skills-radar'
+            echo '30 8 * * * /opt/agent-scout/cron-run.sh --agent sec-alerts'
+            echo '30 18 * * 1-5 /opt/agent-scout/cron-run.sh --agent macro-earnings'
+            echo '45 18 * * 1-5 /opt/agent-scout/cron-run.sh --agent pea-luxe'
+            echo '0 8 * * 1 /opt/agent-scout/cron-run.sh --agent stack-radar'
+          } | "${CRON[@]}" -
           "${CRON[@]}" -l
-          "${CRON[@]}" -l | grep -F 'skills-radar'
+          "${CRON[@]}" -l | grep -E 'skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe'
 
           echo "=== Post-deploy run: one real digest per pipeline ==="
           # Real emails are sent on purpose: this is the deploy-time proof that sources,

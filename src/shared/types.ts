@@ -59,4 +59,5 @@ export interface AgentConfig {
   enrich?: (sources: SourceResult[]) => Promise<SourceResult[]>;
   systemPrompt: string;
   emailBranding: EmailBranding;
+  allowEmpty?: boolean;
 }

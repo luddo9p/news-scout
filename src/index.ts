@@ -1,6 +1,10 @@
 import { TECH_AI_CONFIG } from "./agents/tech-ai.js";
 import { LUXE_DIGITAL_CONFIG } from "./agents/luxe-digital.js";
 import { SKILLS_RADAR_CONFIG } from "./agents/skills-radar.js";
+import { STACK_RADAR_CONFIG } from "./agents/stack-radar.js";
+import { SEC_ALERTS_CONFIG } from "./agents/sec-alerts.js";
+import { MACRO_EARNINGS_CONFIG } from "./agents/macro-earnings.js";
+import { PEA_LUXE_CONFIG } from "./agents/pea-luxe.js";
 import { SCHANG_CONFIG, HIGGONS_CONFIG, MAUGEY_CONFIG, DUNAND_CONFIG } from "./agents/bourse-scout.js";
 import { runAgent } from "./shared/run-agent.js";
 import { runBourseScout } from "./bourse/run-bourse.js";
@@ -11,6 +15,10 @@ const STANDARD_AGENTS: Record<string, typeof TECH_AI_CONFIG> = {
   "tech-ai": TECH_AI_CONFIG,
   "luxe-digital": LUXE_DIGITAL_CONFIG,
   "skills-radar": SKILLS_RADAR_CONFIG,
+  "stack-radar": STACK_RADAR_CONFIG,
+  "sec-alerts": SEC_ALERTS_CONFIG,
+  "macro-earnings": MACRO_EARNINGS_CONFIG,
+  "pea-luxe": PEA_LUXE_CONFIG,
 };
 
 const BOURSE_AGENTS: Record<string, typeof SCHANG_CONFIG> = {

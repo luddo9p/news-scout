@@ -66,6 +66,18 @@ export async function runAgent(config: AgentConfig): Promise<ScoutResult> {
   // 2. Check if we have any content
   const totalItems = sources.reduce((sum, s) => sum + s.items.length, 0);
   if (totalItems === 0) {
+    if (config.allowEmpty && sourcesFailed === 0) {
+      console.log(
+        `[${config.emailBranding.title}] No matching content. Skipping email.`,
+      );
+      return {
+        success: true,
+        sourcesFetched,
+        sourcesFailed,
+        emailSent: false,
+        errors: collectSourceIssues(sources),
+      };
+    }
     console.error(
       `[${config.emailBranding.title}] No content fetched from any source. Skipping email.`,
     );
@@ -110,6 +122,23 @@ export async function runAgent(config: AgentConfig): Promise<ScoutResult> {
       errors: [
         `Ollama synthesis failed: ${err instanceof Error ? err.message : String(err)}`,
       ],
+    };
+  }
+
+  const synthesizedItems = synthesisData.sections.reduce(
+    (sum, s) => sum + s.items.length,
+    0,
+  );
+  if (config.allowEmpty && synthesizedItems === 0) {
+    console.log(
+      `[${config.emailBranding.title}] No relevant items after synthesis. Skipping email.`,
+    );
+    return {
+      success: true,
+      sourcesFetched,
+      sourcesFailed,
+      emailSent: false,
+      errors: collectSourceIssues(sources),
     };
   }
 

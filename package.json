@@ -16,6 +16,10 @@
     "start:higgons": "tsx --env-file=.env src/index.ts --agent=higgons-scout",
     "start:maugey": "tsx --env-file=.env src/index.ts --agent=maugey-scout",
     "start:dunand": "tsx --env-file=.env src/index.ts --agent=dunand-scout",
+    "start:stack": "tsx --env-file=.env src/index.ts --agent=stack-radar",
+    "start:sec": "tsx --env-file=.env src/index.ts --agent=sec-alerts",
+    "start:macro": "tsx --env-file=.env src/index.ts --agent=macro-earnings",
+    "start:pea-luxe": "tsx --env-file=.env src/index.ts --agent=pea-luxe",
     "test": "vitest run",
     "test:watch": "vitest"
   },
