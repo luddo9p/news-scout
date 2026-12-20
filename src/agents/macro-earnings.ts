@@ -16,7 +16,7 @@ const MACRO_FEEDS: RssFeedConfig[] = [
     url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EFCHI,%5EGSPC&region=FR&lang=fr-FR",
     label: "Yahoo Finance Indices",
   },
-  { url: "https://www.zonebourse.com/rss/actualite-bourse/", label: "ZoneBourse" },
+  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
 ];
 
 const EXCHANGE_SUFFIX: Record<string, string> = {
@@ -97,7 +97,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : valeur ou sujet macro + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact (résultats, guidance, taux, marché)
-- source : nom de la source (ex : "Portefeuilles suivis", "BCE", "ZoneBourse")
+- source : nom de la source (ex : "Portefeuilles suivis", "BCE", "Le Figaro Bourse")
 - tags? : ticker ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -109,11 +109,12 @@ Si aucune actualité n'est pertinente dans une section, mets items: [].`;
 
 export const MACRO_EARNINGS_CONFIG: AgentConfig = {
   name: "macro-earnings",
+  allowEmpty: true,
   sources: [fetchPortfolioNews, () => fetchRss(MACRO_FEEDS, 24)],
   systemPrompt: SYSTEM_PROMPT,
   emailBranding: {
     title: "Macro & Earnings",
     subjectPrefix: "Macro & Earnings",
-    footerSources: "Portefeuilles suivis · BCE · Fed · Yahoo Finance · ZoneBourse",
+    footerSources: "Portefeuilles suivis · BCE · Fed · Yahoo Finance · Le Figaro Bourse",
   },
 };

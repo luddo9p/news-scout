@@ -11,7 +11,7 @@ const parser = new XMLParser({
   // Rich feeds (simonwillison.net) exceed the default 1000 entity expansions and
   // would fail to parse entirely. maxExpandedLength still bounds the output, so
   // this stays safe against entity-expansion abuse.
-  processEntities: { enabled: true, maxTotalExpansions: 10000 },
+  processEntities: { enabled: true, maxTotalExpansions: 50000 },
 });
 
 export interface RssFeedConfig {

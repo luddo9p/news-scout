@@ -6,16 +6,19 @@ describe("PEA_LUXE_CONFIG", () => {
     vi.restoreAllMocks();
   });
 
-  it("should declare its own agent name and two sources", () => {
+  it("should declare its own agent name, allowEmpty, and two sources", () => {
     expect(PEA_LUXE_CONFIG.name).toBe("pea-luxe");
+    expect(PEA_LUXE_CONFIG.allowEmpty).toBe(true);
     expect(PEA_LUXE_CONFIG.sources).toHaveLength(2);
   });
 
   it("should fetch Yahoo Finance headlines for PEA and CAC 40 luxury tickers", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
-        new Response("<rss><channel></channel></rss>", { status: 200 }),
+      .mockImplementation(() =>
+        Promise.resolve(
+          new Response("<rss><channel></channel></rss>", { status: 200 }),
+        ),
       );
 
     await PEA_LUXE_CONFIG.sources[0]();

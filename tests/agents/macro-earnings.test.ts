@@ -19,8 +19,9 @@ describe("MACRO_EARNINGS_CONFIG", () => {
     vi.restoreAllMocks();
   });
 
-  it("should declare its own agent name and two sources", () => {
+  it("should declare its own agent name, allowEmpty, and two sources", () => {
     expect(MACRO_EARNINGS_CONFIG.name).toBe("macro-earnings");
+    expect(MACRO_EARNINGS_CONFIG.allowEmpty).toBe(true);
     expect(MACRO_EARNINGS_CONFIG.sources).toHaveLength(2);
   });
 
