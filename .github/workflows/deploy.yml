@@ -77,15 +77,21 @@ jobs:
           [ "$(id -u)" -eq 0 ] || CRON=(sudo -n crontab -u root)
           echo "cron install as: ${CRON[*]} (running as $(id -un))"
           {
-            "${CRON[@]}" -l 2>/dev/null | grep -vE 'cron-run\.sh --agent (skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe)' || true
+            "${CRON[@]}" -l 2>/dev/null | grep -vE 'cron-run\.sh --agent (skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe|perf-web|etf-dividendes|immo-taux|us-tech-stocks|small-mid-pea|commodities-fx)' || true
             echo '20 9 * * * /opt/agent-scout/cron-run.sh --agent skills-radar'
             echo '30 8 * * * /opt/agent-scout/cron-run.sh --agent sec-alerts'
             echo '30 18 * * 1-5 /opt/agent-scout/cron-run.sh --agent macro-earnings'
             echo '45 18 * * 1-5 /opt/agent-scout/cron-run.sh --agent pea-luxe'
             echo '0 8 * * 1 /opt/agent-scout/cron-run.sh --agent stack-radar'
+            echo '0 8 * * 4 /opt/agent-scout/cron-run.sh --agent perf-web'
+            echo '15 8 * * 1-5 /opt/agent-scout/cron-run.sh --agent us-tech-stocks'
+            echo '15 18 * * 1-5 /opt/agent-scout/cron-run.sh --agent commodities-fx'
+            echo '0 19 * * 1-5 /opt/agent-scout/cron-run.sh --agent small-mid-pea'
+            echo '15 19 * * 1-5 /opt/agent-scout/cron-run.sh --agent etf-dividendes'
+            echo '30 19 * * 1-5 /opt/agent-scout/cron-run.sh --agent immo-taux'
           } | "${CRON[@]}" -
           "${CRON[@]}" -l
-          "${CRON[@]}" -l | grep -E 'skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe'
+          "${CRON[@]}" -l | grep -E 'skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe|perf-web|etf-dividendes|immo-taux|us-tech-stocks|small-mid-pea|commodities-fx'
 
           echo "=== Ensuring VPS_URL=http://127.0.0.1:8000 in .env ==="
           if grep -q '^VPS_URL=' /opt/agent-scout/.env 2>/dev/null; then

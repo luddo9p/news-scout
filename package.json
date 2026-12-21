@@ -20,6 +20,12 @@
     "start:sec": "tsx --env-file=.env src/index.ts --agent=sec-alerts",
     "start:macro": "tsx --env-file=.env src/index.ts --agent=macro-earnings",
     "start:pea-luxe": "tsx --env-file=.env src/index.ts --agent=pea-luxe",
+    "start:perf-web": "tsx --env-file=.env src/index.ts --agent=perf-web",
+    "start:etf": "tsx --env-file=.env src/index.ts --agent=etf-dividendes",
+    "start:immo": "tsx --env-file=.env src/index.ts --agent=immo-taux",
+    "start:us-tech": "tsx --env-file=.env src/index.ts --agent=us-tech-stocks",
+    "start:small-mid": "tsx --env-file=.env src/index.ts --agent=small-mid-pea",
+    "start:commodities": "tsx --env-file=.env src/index.ts --agent=commodities-fx",
     "test": "vitest run",
     "test:watch": "vitest"
   },
