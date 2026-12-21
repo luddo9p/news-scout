@@ -127,7 +127,15 @@ async function braveSearch(query: string, apiKey: string): Promise<SearchHit[]> 
     const results: { url?: string }[] = data?.web?.results ?? [];
     return results
       .filter((result): result is { url: string } => typeof result.url === "string")
-      .map((result) => ({ url: result.url }));
+      .map((result) => ({ url: result.url }))
+      .filter((hit) => {
+        try {
+          const { protocol } = new URL(hit.url);
+          return protocol === "http:" || protocol === "https:";
+        } catch {
+          return false;
+        }
+      });
   } finally {
     clearTimeout(timeout);
   }

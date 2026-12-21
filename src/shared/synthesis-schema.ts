@@ -1,8 +1,10 @@
 import { z } from "zod";
 
+const HttpUrlSchema = z.url({ protocol: /^https?$/ });
+
 export const StandardItemSchema = z.object({
   title: z.string(),
-  url: z.url(),
+  url: HttpUrlSchema,
   context: z.string(),
   author: z.string().optional(),
   source: z.string(),
@@ -18,7 +20,7 @@ export const TrendItemSchema = z.object({
     z.object({
       text: z.string(),
       source: z.string(),
-      url: z.url(),
+      url: HttpUrlSchema,
     }),
   ),
 });

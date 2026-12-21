@@ -21,6 +21,10 @@ app.post("/generate", async (req, res) => {
     return res.status(401).json({ error: "Invalid or missing API key" });
   }
 
+  if (!req.body || typeof req.body !== "object") {
+    return res.status(400).json({ error: "Invalid JSON body" });
+  }
+
   const { prompt, systemPrompt, model } = req.body;
   if (!prompt) {
     return res.status(400).json({ error: "Missing 'prompt' in body" });
@@ -51,9 +55,9 @@ app.post("/generate", async (req, res) => {
 
     if (!response.ok) {
       const errorBody = await response.text();
+      console.error(`[API Bridge] Ollama error ${response.status}:`, errorBody);
       return res.status(502).json({
         error: `Ollama error ${response.status}`,
-        details: errorBody,
       });
     }
 
@@ -70,9 +74,9 @@ app.post("/generate", async (req, res) => {
     if (err instanceof Error && err.name === "AbortError") {
       return res.status(504).json({ error: "Ollama request timeout" });
     }
+    console.error("[API Bridge] Internal error:", err);
     return res.status(500).json({
       error: "Internal server error",
-      details: err instanceof Error ? err.message : String(err),
     });
   }
 });

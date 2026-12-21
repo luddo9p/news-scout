@@ -235,4 +235,26 @@ describe("renderSections", () => {
     expect(html).not.toMatch(/class=/);
     expect(html).toMatch(/style="/);
   });
+
+  it("should neutralize non-HTTP(S) href schemes", () => {
+    const data: SynthesisData = {
+      sections: [
+        {
+          title: "Test",
+          type: "standard",
+          items: [
+            {
+              title: "Bad link",
+              url: "javascript:alert(1)",
+              context: "Ctx",
+              source: "SRC",
+            },
+          ],
+        },
+      ],
+    };
+    const html = renderSections(data);
+    expect(html).toContain('href="#"');
+    expect(html).not.toContain("javascript:");
+  });
 });

@@ -16,6 +16,7 @@ export function extractJson(raw: string): string {
 
 export function parseSynthesis(
   raw: string,
+  allowedUrls?: Set<string>,
 ): { data: SynthesisData } | { error: string } {
   const extracted = extractJson(raw);
   let json: unknown;
@@ -25,8 +26,31 @@ export function parseSynthesis(
     return { error: `JSON parse error: ${(e as Error).message}` };
   }
   const parsed = SynthesisSchema.safeParse(json);
-  if (parsed.success) return { data: parsed.data };
-  return { error: parsed.error.message };
+  if (!parsed.success) return { error: parsed.error.message };
+  if (!allowedUrls) return { data: parsed.data };
+
+  const sections = parsed.data.sections.map((section) => {
+    if (section.type === "standard") {
+      return {
+        ...section,
+        items: section.items.filter(
+          (item) => "url" in item && allowedUrls.has(item.url.trim()),
+        ),
+      };
+    }
+    return {
+      ...section,
+      items: section.items.map((item) =>
+        "citations" in item
+          ? {
+              ...item,
+              citations: item.citations.filter((c) => allowedUrls.has(c.url.trim())),
+            }
+          : item,
+      ),
+    };
+  });
+  return { data: { sections } };
 }
 
 export function buildPrompt(sources: SourceResult[], maxTotal = MAX_TOTAL_ITEMS): string {
@@ -145,9 +169,19 @@ export async function synthesize(
   systemPrompt: string,
   apiKey?: string,
 ): Promise<SynthesisData> {
+  const allowedUrls = new Set<string>();
+  for (const source of sources) {
+    if (source.error) continue;
+    for (const item of source.items) {
+      allowedUrls.add(item.url.trim());
+      if (item.experienceUrl) allowedUrls.add(item.experienceUrl.trim());
+    }
+  }
+
   // Attempt 1: full prompt
-  const raw = await callOllama(buildPrompt(sources), systemPrompt, vpsUrl, apiKey);
-  const first = parseSynthesis(raw);
+  const fullPrompt = buildPrompt(sources);
+  const raw = await callOllama(fullPrompt, systemPrompt, vpsUrl, apiKey);
+  const first = parseSynthesis(raw, allowedUrls);
   if ("data" in first) return first.data;
 
   console.warn(
@@ -155,14 +189,14 @@ export async function synthesize(
   );
 
   // Attempt 2: retry with corrected JSON
-  const retryUserPrompt = `Ton JSON précédent était invalide. Erreur : ${first.error}. Retourne UNIQUEMENT du JSON valide respectant le schéma.`;
+  const retryUserPrompt = `Ton JSON précédent était invalide. Erreur : ${first.error}. Retourne UNIQUEMENT du JSON valide respectant le schéma.\n\n${fullPrompt}`;
   const retryRaw = await callOllama(
     retryUserPrompt,
     systemPrompt,
     vpsUrl,
     apiKey,
   );
-  const retry = parseSynthesis(retryRaw);
+  const retry = parseSynthesis(retryRaw, allowedUrls);
   if ("data" in retry) return retry.data;
 
   // Attempt 3: reduced prompt with fewer items
@@ -175,7 +209,7 @@ export async function synthesize(
     vpsUrl,
     apiKey,
   );
-  const reduced = parseSynthesis(reducedRaw);
+  const reduced = parseSynthesis(reducedRaw, allowedUrls);
   if ("data" in reduced) return reduced.data;
 
   throw new Error(`Synthesis JSON invalid after retry: ${reduced.error}`);

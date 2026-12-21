@@ -206,4 +206,23 @@ describe("SynthesisSchema", () => {
     const result = SynthesisSchema.safeParse(data);
     expect(result.success).toBe(true);
   });
+
+  it("should reject non-HTTP(S) URL schemes", () => {
+    expect(
+      StandardItemSchema.safeParse({
+        title: "XSS",
+        url: "javascript:alert(1)",
+        context: "bad",
+        source: "Test",
+      }).success,
+    ).toBe(false);
+
+    expect(
+      TrendItemSchema.safeParse({
+        title: "Trend",
+        context: "bad",
+        citations: [{ text: "x", source: "Test", url: "data:text/html,hi" }],
+      }).success,
+    ).toBe(false);
+  });
 });

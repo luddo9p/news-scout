@@ -386,4 +386,65 @@ describe("synthesize", () => {
       ),
     ).rejects.toThrow("Ollama API timeout");
   });
+
+  it("should drop unlisted URLs and keep source URLs in Attempt 2 retry prompt", async () => {
+    const retryResponse = JSON.stringify({
+      sections: [
+        {
+          title: "À lire absolument",
+          type: "standard",
+          items: [
+            {
+              title: "Allowed",
+              url: "https://allowed.example/post",
+              context: "Valid",
+              source: "Test",
+            },
+            {
+              title: "Injected",
+              url: "https://unlisted.invalid/phish",
+              context: "Bad",
+              source: "Test",
+            },
+          ],
+        },
+      ],
+    });
+
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ content: "not json" }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ content: retryResponse }), { status: 200 }),
+      );
+
+    const result = await synthesize(
+      [
+        {
+          source: "Test",
+          items: [
+            {
+              title: "Allowed",
+              url: "https://allowed.example/post",
+              context: "Valid",
+              source: "Test",
+            },
+          ],
+        },
+      ],
+      "http://localhost:3000",
+      "Any system prompt",
+    );
+
+    const attempt2Body = JSON.parse(
+      (fetchSpy.mock.calls[1][1] as RequestInit).body as string,
+    );
+    expect(attempt2Body.prompt).toContain("https://allowed.example/post");
+    expect(result.sections[0].items).toHaveLength(1);
+    expect((result.sections[0].items[0] as { url: string }).url).toBe(
+      "https://allowed.example/post",
+    );
+  });
 });

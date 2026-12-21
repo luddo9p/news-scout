@@ -95,7 +95,7 @@ function parseRssItems(
         if (typeof entry !== "object" || entry === null) return null;
         const e = entry as Record<string, unknown>;
         const title = textOf(e.title);
-        const link = linkOf(e.link) || httpUrl(textOf(e.id));
+        const link = httpUrl(linkOf(e.link)) || httpUrl(textOf(e.id));
         const description = textOf(e.description ?? e.summary);
         const pubDate = textOf(e.pubDate ?? e.published ?? e.updated);
 

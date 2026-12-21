@@ -13,12 +13,23 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function safeHref(raw: string): string {
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? escapeHtml(raw)
+      : "#";
+  } catch {
+    return "#";
+  }
+}
+
 function renderStandardItem(item: StandardItem): string {
   const parts: string[] = [];
 
   // Link + title
   parts.push(
-    `<a href="${escapeHtml(item.url)}" style="color:#007AFF;text-decoration:none;font-weight:500;">${escapeHtml(item.title)}</a>`,
+    `<a href="${safeHref(item.url)}" style="color:#007AFF;text-decoration:none;font-weight:500;">${escapeHtml(item.title)}</a>`,
   );
 
   // Context
@@ -75,7 +86,7 @@ function renderTrendItem(item: TrendItem): string {
     const citationHtml = item.citations
       .map(
         (c) =>
-          `<div style="margin:6px 0 0 16px;font-size:14px;line-height:1.4;"><em style="color:#8e8e93;">(${escapeHtml(c.source)})</em> <a href="${escapeHtml(c.url)}" style="color:#007AFF;text-decoration:none;">${escapeHtml(c.text)}</a></div>`,
+          `<div style="margin:6px 0 0 16px;font-size:14px;line-height:1.4;"><em style="color:#8e8e93;">(${escapeHtml(c.source)})</em> <a href="${safeHref(c.url)}" style="color:#007AFF;text-decoration:none;">${escapeHtml(c.text)}</a></div>`,
       )
       .join("");
     parts.push(citationHtml);
