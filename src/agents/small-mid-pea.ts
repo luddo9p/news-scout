@@ -14,7 +14,10 @@ const SMALL_MID_FEEDS: RssFeedConfig[] = [
 ];
 
 const PARIS_BOURSE_FEEDS: RssFeedConfig[] = [
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
+  {
+    url: "https://news.google.com/rss/search?q=Euronext+Paris+OR+%22CAC+Small%22+OR+resultats+chiffre+affaires+bourse+when:1d&hl=fr&gl=FR&ceid=FR:fr",
+    label: "Google News Euronext",
+  },
 ];
 
 const SYSTEM_PROMPT = `Tu es Small & Mid PEA, un analyste actions spécialisé sur les petites et moyennes capitalisations françaises et européennes éligibles PEA / PEA-PME. Tu synthétises les actualités en JSON structuré.
@@ -37,7 +40,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : société + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact (chiffre d'affaires, carnet de commandes, OPA, révision d'objectif)
-- source : nom de la source (ex : "Small & Mid PEA", "Le Figaro Bourse")
+- source : nom de la source (ex : "Small & Mid PEA", "Google News Euronext")
 - tags? : secteur ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -58,6 +61,6 @@ export const SMALL_MID_PEA_CONFIG: AgentConfig = {
   emailBranding: {
     title: "Small & Mid PEA",
     subjectPrefix: "Small & Mid PEA",
-    footerSources: "Google News (Small & Mid PEA) · Le Figaro Bourse",
+    footerSources: "Google News (Small & Mid PEA · Euronext)",
   },
 };

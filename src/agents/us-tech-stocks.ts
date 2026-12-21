@@ -26,7 +26,6 @@ const US_TECH_NEWS_FEEDS: RssFeedConfig[] = [
     url: "https://news.google.com/rss/search?q=Nvidia+OR+Apple+OR+Microsoft+OR+Nasdaq+bourse+when:1d&hl=fr&gl=FR&ceid=FR:fr",
     label: "Google News US Tech",
   },
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
 ];
 
 const SYSTEM_PROMPT = `Tu es US Tech Stocks, un analyste financier spécialisé sur les Big Tech américaines, les semi-conducteurs (Nvidia, TSMC, ASML) et le Nasdaq 100. Tu synthétises les actualités en JSON structuré.
@@ -49,7 +48,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : société ou indice + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact boursier (résultats, guidance, capex IA, régulation)
-- source : nom de la source (ex : "US Tech & Semis", "Google News US Tech", "Le Figaro Bourse")
+- source : nom de la source (ex : "US Tech & Semis", "Google News US Tech")
 - tags? : ticker ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -70,6 +69,6 @@ export const US_TECH_STOCKS_CONFIG: AgentConfig = {
   emailBranding: {
     title: "US Tech Stocks",
     subjectPrefix: "US Tech Stocks",
-    footerSources: "Yahoo Finance (US Tech & Semis) · Google News · Le Figaro Bourse",
+    footerSources: "Yahoo Finance (US Tech & Semis) · Google News",
   },
 };

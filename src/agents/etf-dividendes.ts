@@ -16,7 +16,6 @@ const ETF_PEA_FEEDS: RssFeedConfig[] = [
 ];
 
 const DIVIDEND_FISCAL_FEEDS: RssFeedConfig[] = [
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
   {
     url: "https://news.google.com/rss/search?q=fiscalite+PEA+OR+dividendes+Europe+bourse+when:1d&hl=fr&gl=FR&ceid=FR:fr",
     label: "Fiscalité & Dividendes",
@@ -43,7 +42,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : ETF, valeur ou sujet + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact pour un investisseur PEA
-- source : nom de la source (ex : "ETF PEA", "Le Figaro Bourse", "Fiscalité & Dividendes")
+- source : nom de la source (ex : "ETF PEA", "Fiscalité & Dividendes")
 - tags? : ticker ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -64,6 +63,6 @@ export const ETF_DIVIDENDES_CONFIG: AgentConfig = {
   emailBranding: {
     title: "ETF & Dividendes",
     subjectPrefix: "ETF & Dividendes",
-    footerSources: "Yahoo Finance (ETF PEA) · Google News · Le Figaro Bourse",
+    footerSources: "Yahoo Finance (ETF PEA) · Google News",
   },
 };

@@ -31,7 +31,6 @@ const CAC40_PEA_FEEDS: RssFeedConfig[] = [
     url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EFCHI,AIR.PA,SU.PA,AI.PA,SAN.PA,TTE.PA,BNP.PA,SAF.PA,DG.PA,SGO.PA&region=FR&lang=fr-FR",
     label: "CAC 40",
   },
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
   {
     url: "https://news.google.com/rss/search?q=CAC+40+bourse+when:1d&hl=fr&gl=FR&ceid=FR:fr",
     label: "Google News CAC 40",
@@ -59,7 +58,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : société + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact (chiffre d'affaires, résultats, objectif de cours, tendance secteur)
-- source : nom de la source (ex : "Luxe PEA & CAC 40", "Le Figaro Bourse", "Google News CAC 40")
+- source : nom de la source (ex : "Luxe PEA & CAC 40", "CAC 40", "Google News CAC 40")
 - tags? : ticker ou secteur (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -80,6 +79,6 @@ export const PEA_LUXE_CONFIG: AgentConfig = {
   emailBranding: {
     title: "PEA & CAC 40 Luxe",
     subjectPrefix: "PEA & CAC 40 Luxe",
-    footerSources: "Yahoo Finance (Luxe PEA & CAC 40) · Le Figaro Bourse · Google News",
+    footerSources: "Yahoo Finance (Luxe PEA & CAC 40) · Google News",
   },
 };

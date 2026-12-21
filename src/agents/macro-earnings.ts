@@ -16,7 +16,10 @@ const MACRO_FEEDS: RssFeedConfig[] = [
     url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EFCHI,%5EGSPC&region=FR&lang=fr-FR",
     label: "Yahoo Finance Indices",
   },
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
+  {
+    url: "https://news.google.com/rss/search?q=BCE+OR+Fed+OR+inflation+OR+%22taux+directeurs%22+bourse+when:1d&hl=fr&gl=FR&ceid=FR:fr",
+    label: "Google News Macro",
+  },
 ];
 
 const EXCHANGE_SUFFIX: Record<string, string> = {
@@ -97,7 +100,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : valeur ou sujet macro + fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact (résultats, guidance, taux, marché)
-- source : nom de la source (ex : "Portefeuilles suivis", "BCE", "Le Figaro Bourse")
+- source : nom de la source (ex : "Portefeuilles suivis", "BCE", "Google News Macro")
 - tags? : ticker ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -115,6 +118,6 @@ export const MACRO_EARNINGS_CONFIG: AgentConfig = {
   emailBranding: {
     title: "Macro & Earnings",
     subjectPrefix: "Macro & Earnings",
-    footerSources: "Portefeuilles suivis · BCE · Fed · Yahoo Finance · Le Figaro Bourse",
+    footerSources: "Portefeuilles suivis · BCE · Fed · Yahoo Finance · Google News Macro",
   },
 };

@@ -16,7 +16,6 @@ const MACRO_FX_FEEDS: RssFeedConfig[] = [
     url: "https://news.google.com/rss/search?q=or+bourse+OR+petrole+Brent+OR+EUR+USD+OR+taux+10+ans+when:1d&hl=fr&gl=FR&ceid=FR:fr",
     label: "Google News Macro & FX",
   },
-  { url: "https://www.lefigaro.fr/rss/figaro_bourse.xml", label: "Le Figaro Bourse" },
 ];
 
 const SYSTEM_PROMPT = `Tu es Commodities & FX, un analyste macro spécialisé sur l'or, le pétrole Brent, la parité EUR/USD et les taux souverains (US 10 ans, OAT 10 ans). Tu synthétises les actualités en JSON structuré.
@@ -39,7 +38,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : actif ou devise + mouvement marquant
 - url : lien d'origine
 - context : une phrase en français résumant le catalyseur et l'impact marché
-- source : nom de la source (ex : "Matières Premières & FX", "Google News Macro & FX", "Le Figaro Bourse")
+- source : nom de la source (ex : "Matières Premières & FX", "Google News Macro & FX")
 - tags? : actif ou thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -60,6 +59,6 @@ export const COMMODITIES_FX_CONFIG: AgentConfig = {
   emailBranding: {
     title: "Commodities & FX",
     subjectPrefix: "Commodities & FX",
-    footerSources: "Yahoo Finance (Or, Brent, EUR/USD, US 10Y) · Google News · Le Figaro Bourse",
+    footerSources: "Yahoo Finance (Or, Brent, EUR/USD, US 10Y) · Google News",
   },
 };

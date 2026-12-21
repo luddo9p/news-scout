@@ -15,8 +15,8 @@ const IMMO_TAUX_FEEDS: RssFeedConfig[] = [
 
 const IMMO_MARKET_FEEDS: RssFeedConfig[] = [
   {
-    url: "https://www.lefigaro.fr/rss/figaro_immobilier.xml",
-    label: "Le Figaro Immobilier",
+    url: "https://news.google.com/rss/search?q=marche+immobilier+France+OR+prix+immobilier+OR+DPE+when:1d&hl=fr&gl=FR&ceid=FR:fr",
+    label: "Google News Immobilier",
   },
 ];
 
@@ -40,7 +40,7 @@ Section type "standard" : items : { title, url, context, author?, source, score?
 - title : sujet + chiffre ou fait marquant
 - url : lien d'origine
 - context : une phrase en français résumant l'impact pour un emprunteur ou investisseur
-- source : nom de la source (ex : "Taux & Crédit", "SCPI", "Le Figaro Immobilier")
+- source : nom de la source (ex : "Taux & Crédit", "SCPI", "Google News Immobilier")
 - tags? : thème (optionnel)
 - highlights? : 2 points clés maximum (optionnel)
 
@@ -61,6 +61,6 @@ export const IMMO_TAUX_CONFIG: AgentConfig = {
   emailBranding: {
     title: "Immo & Taux",
     subjectPrefix: "Immo & Taux",
-    footerSources: "Google News (Taux & SCPI) · Le Figaro Immobilier",
+    footerSources: "Google News (Taux, SCPI & Immobilier)",
   },
 };
