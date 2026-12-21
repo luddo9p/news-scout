@@ -1,4 +1,5 @@
 import express from "express";
+import { timingSafeEqual } from "node:crypto";
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
@@ -17,7 +18,17 @@ app.get("/health", (_req, res) => {
 // POST /generate — proxy to Ollama
 app.post("/generate", async (req, res) => {
   // API key check
-  if (API_KEY && req.headers["x-api-key"] !== API_KEY) {
+  if (!API_KEY) {
+    return res.status(503).json({ error: "API key not configured" });
+  }
+  const providedKey = req.headers["x-api-key"];
+  const expectedBuf = Buffer.from(API_KEY);
+  const providedBuf = typeof providedKey === "string" ? Buffer.from(providedKey) : null;
+  if (
+    !providedBuf ||
+    providedBuf.byteLength !== expectedBuf.byteLength ||
+    !timingSafeEqual(providedBuf, expectedBuf)
+  ) {
     return res.status(401).json({ error: "Invalid or missing API key" });
   }
 
@@ -87,6 +98,6 @@ app.listen(PORT, () => {
   console.log(`[API Bridge] Ollama Cloud URL: ${OLLAMA_CLOUD_URL}`);
   console.log(`[API Bridge] Model: ${DEFAULT_MODEL}`);
   console.log(
-    `[API Bridge] API key: ${API_KEY ? "configured" : "none (open access)"}`,
+    `[API Bridge] API key: ${API_KEY ? "configured" : "missing (POST /generate disabled)"}`,
   );
 });
