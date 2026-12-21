@@ -6,6 +6,7 @@ import { SEC_ALERTS_CONFIG } from "./agents/sec-alerts.js";
 import { MACRO_EARNINGS_CONFIG } from "./agents/macro-earnings.js";
 import { PEA_LUXE_CONFIG } from "./agents/pea-luxe.js";
 import { PERF_WEB_CONFIG } from "./agents/perf-web.js";
+import { SEO_GEO_CONFIG } from "./agents/seo-geo.js";
 import { ETF_DIVIDENDES_CONFIG } from "./agents/etf-dividendes.js";
 import { IMMO_TAUX_CONFIG } from "./agents/immo-taux.js";
 import { US_TECH_STOCKS_CONFIG } from "./agents/us-tech-stocks.js";
@@ -26,6 +27,7 @@ const STANDARD_AGENTS: Record<string, typeof TECH_AI_CONFIG> = {
   "macro-earnings": MACRO_EARNINGS_CONFIG,
   "pea-luxe": PEA_LUXE_CONFIG,
   "perf-web": PERF_WEB_CONFIG,
+  "seo-geo": SEO_GEO_CONFIG,
   "etf-dividendes": ETF_DIVIDENDES_CONFIG,
   "immo-taux": IMMO_TAUX_CONFIG,
   "us-tech-stocks": US_TECH_STOCKS_CONFIG,

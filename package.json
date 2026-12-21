@@ -21,6 +21,7 @@
     "start:macro": "tsx --env-file=.env src/index.ts --agent=macro-earnings",
     "start:pea-luxe": "tsx --env-file=.env src/index.ts --agent=pea-luxe",
     "start:perf-web": "tsx --env-file=.env src/index.ts --agent=perf-web",
+    "start:seo-geo": "tsx --env-file=.env src/index.ts --agent=seo-geo",
     "start:etf": "tsx --env-file=.env src/index.ts --agent=etf-dividendes",
     "start:immo": "tsx --env-file=.env src/index.ts --agent=immo-taux",
     "start:us-tech": "tsx --env-file=.env src/index.ts --agent=us-tech-stocks",
