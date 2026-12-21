@@ -58,7 +58,7 @@ jobs:
           echo "Running health check..."
           HEALTHY=0
           for i in 1 2 3 4 5; do
-            if curl -sf http://localhost:8000/health > /dev/null 2>&1; then
+            if curl -sf http://127.0.0.1:8000/health > /dev/null 2>&1; then
               echo "Health check passed!"
               HEALTHY=1
               break
@@ -86,6 +86,13 @@ jobs:
           } | "${CRON[@]}" -
           "${CRON[@]}" -l
           "${CRON[@]}" -l | grep -E 'skills-radar|sec-alerts|macro-earnings|stack-radar|pea-luxe'
+
+          echo "=== Ensuring VPS_URL=http://127.0.0.1:8000 in .env ==="
+          if grep -q '^VPS_URL=' /opt/agent-scout/.env 2>/dev/null; then
+            sed -i 's|^VPS_URL=.*|VPS_URL=http://127.0.0.1:8000|' /opt/agent-scout/.env
+          else
+            echo 'VPS_URL=http://127.0.0.1:8000' >> /opt/agent-scout/.env
+          fi
 
           echo "=== Post-deploy run: one real digest per pipeline ==="
           # Real emails are sent on purpose: this is the deploy-time proof that sources,
